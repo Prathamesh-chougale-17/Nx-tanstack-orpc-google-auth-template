@@ -1,0 +1,29 @@
+{
+  "name": "@hireok-mono/api",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "default": "./src/*.ts"
+    }
+  },
+  "scripts": {},
+  "dependencies": {
+    "@hireok-mono/auth": "workspace:*",
+    "@hireok-mono/db": "workspace:*",
+    "@hireok-mono/env": "workspace:*",
+    "@orpc/client": "catalog:",
+    "@orpc/openapi": "catalog:",
+    "@orpc/server": "catalog:",
+    "@orpc/zod": "catalog:",
+    "dotenv": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@hireok-mono/config": "workspace:*",
+    "hono": "catalog:",
+    "typescript": "^5"
+  }
+}

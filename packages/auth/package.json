@@ -1,0 +1,24 @@
+{
+  "name": "@hireok-mono/auth",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "default": "./src/*.ts"
+    }
+  },
+  "scripts": {},
+  "dependencies": {
+    "@hireok-mono/db": "workspace:*",
+    "@hireok-mono/env": "workspace:*",
+    "better-auth": "catalog:",
+    "dotenv": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@hireok-mono/config": "workspace:*",
+    "typescript": "^5"
+  }
+}
