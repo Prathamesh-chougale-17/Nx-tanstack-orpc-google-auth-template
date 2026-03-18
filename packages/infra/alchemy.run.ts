@@ -13,6 +13,7 @@ export const web = await Vite("web", {
   cwd: "../../apps/web",
   assets: "dist",
   bindings: {
+    VITE_GOOGLE_CLIENT_ID: alchemy.env.VITE_GOOGLE_CLIENT_ID!,
     VITE_SERVER_URL: alchemy.env.VITE_SERVER_URL!,
   },
 });
@@ -26,6 +27,8 @@ export const server = await Worker("server", {
     CORS_ORIGIN: alchemy.env.CORS_ORIGIN!,
     BETTER_AUTH_SECRET: alchemy.secret.env.BETTER_AUTH_SECRET!,
     BETTER_AUTH_URL: alchemy.env.BETTER_AUTH_URL!,
+    GOOGLE_CLIENT_ID: alchemy.env.GOOGLE_CLIENT_ID!,
+    GOOGLE_CLIENT_SECRET: alchemy.secret.env.GOOGLE_CLIENT_SECRET!,
   },
   dev: {
     port: 3000,
