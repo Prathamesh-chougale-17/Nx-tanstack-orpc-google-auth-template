@@ -14,6 +14,10 @@ export default function GoogleAuth({ mode }: GoogleAuthProps) {
   const { data: session, isPending } = authClient.useSession();
   const [promptDismissed, setPromptDismissed] = useState(false);
   const actionLabel = mode === "signin" ? "Continue with Google" : "Sign up with Google";
+  const dashboardUrl =
+    typeof window === "undefined"
+      ? "/dashboard"
+      : new URL("/dashboard", window.location.origin).toString();
 
   useEffect(() => {
     if (isPending || session) {
@@ -70,7 +74,7 @@ export default function GoogleAuth({ mode }: GoogleAuthProps) {
         onClick={() =>
           authClient.signIn.social({
             provider: "google",
-            callbackURL: "/dashboard",
+            callbackURL: dashboardUrl,
           })
         }
       >
